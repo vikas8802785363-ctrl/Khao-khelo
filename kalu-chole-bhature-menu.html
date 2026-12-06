@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalu Chole Bhature Wale – Menu</title>
+<style>
+:root{--bg:#fff8ec;--card:#ffffff;--text:#2b1a0e;--muted:#7a6552;--accent:#d9480f;--accent-t:#ffffff;--line:#f0e0c8;--wa:#1faa59;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1410;--card:#2a201a;--text:#fbeede;--muted:#c2a98f;--accent:#ff8a4c;--accent-t:#1b1410;--line:#3d2f25}}
+:root[data-theme="dark"]{--bg:#1b1410;--card:#2a201a;--text:#fbeede;--muted:#c2a98f;--accent:#ff8a4c;--accent-t:#1b1410;--line:#3d2f25}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif;padding-bottom:120px}
+header{text-align:center;padding:28px 18px 14px}
+header .em{font-size:44px}
+h1{margin:6px 0 4px;font-size:26px;color:var(--accent)}
+header p{margin:0;color:var(--muted);font-size:15px}
+main{max-width:520px;margin:0 auto;padding:0 14px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.item.dim{opacity:.6}
+.out{color:var(--muted);font-weight:700}
+.name{font-weight:700;font-size:17px}
+.sub{color:var(--muted);font-size:13px;margin-top:2px}
+.price{color:var(--accent);font-weight:800;font-size:18px;margin-top:4px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:38px;height:38px;border-radius:50%;border:none;background:var(--accent);color:var(--accent-t);font-size:22px;font-weight:700;cursor:pointer}
+.qty button.m{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.qty span{min-width:20px;text-align:center;font-weight:700;font-size:17px}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}
+.bar a,.bar button{display:flex;justify-content:space-between;align-items:center;max-width:520px;margin:0 auto;background:var(--wa);color:#fff;text-decoration:none;font-weight:800;font-size:17px;padding:15px 18px;border-radius:14px;border:none}
+.bar a.off{opacity:.55}
+#ebar{display:none;gap:10px;max-width:520px;margin:0 auto}
+#ebar button{flex:1;justify-content:center;cursor:pointer}
+#ebar .c{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.note{text-align:center;color:var(--muted);font-size:13px;margin:8px 0 0}
+#ownerbtn{display:none;margin:0 auto 14px;background:var(--accent);color:var(--accent-t);border:none;border-radius:12px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer}
+.edit{display:block}
+.edit label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+.edit input[type=text],.edit input[type=number],.edit input[type=tel]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px}
+.edit .r{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.edit .r label{margin:0;display:flex;align-items:center;gap:6px;color:var(--text)}
+.del{background:transparent;border:1px solid #c92a2a;color:#c92a2a;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer}
+.add{width:100%;padding:13px;border-radius:14px;border:2px dashed var(--accent);background:transparent;color:var(--accent);font-weight:800;font-size:16px;cursor:pointer;margin-bottom:12px}
+#msg{text-align:center;color:#c92a2a;font-size:14px;min-height:18px}
+#game{margin:18px 0 8px}
+.rule{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--card);border:1px dashed var(--accent);text-align:center;font-weight:800;color:var(--accent);font-size:16px}
+.gb{margin-top:10px;width:100%;padding:14px;border-radius:14px;border:2px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800;font-size:16px;cursor:pointer}
+.gh{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px;font-weight:700}
+.gn{background:var(--accent);color:var(--accent-t);border:none;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+#modes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#tables{margin:0 0 14px}
+.tl{font-weight:700;margin:0 0 8px}
+#tchips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:20px;border:1px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;font-size:14px;cursor:pointer}
+.chip.on{background:var(--accent);color:var(--accent-t)}
+#board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{aspect-ratio:1;border-radius:12px;border:1px solid var(--line);background:var(--accent);color:var(--accent-t);font-size:30px;font-weight:800;cursor:pointer;padding:0}
+.card.up{background:var(--card);color:var(--text)}
+.card.hot{background:#e03131;color:#fff}
+.card.ok{background:var(--card);border:2px solid var(--wa)}
+#gfun{text-align:center;font-weight:700;font-size:16px;color:var(--text);background:var(--card);border-radius:12px;padding:0 12px;margin:6px 0 0}
+#gfun:empty{display:none}
+#gfun:not(:empty){padding:12px;border:1px dashed var(--accent)}
+#gwin{text-align:center;font-weight:800;color:#e03131;font-size:18px;min-height:24px}
+</style>
+</head>
+<body>
+<div id="root">
+<header>
+<div class="em">🍛</div>
+<h1 id="shop"></h1>
+<p>Garma-garam, swaad se bharpoor</p>
+</header>
+<main>
+<div style="text-align:center"><button id="ownerbtn">✏️ Menu badlein</button></div>
+<div id="tables"><div class="tl">Aap kis table par baithe hain?</div><div id="tchips"><button class="chip" data-t="1">Table no. 1</button><button class="chip" data-t="2">Table no. 2</button><button class="chip" data-t="3">Table no. 3</button></div></div>
+<div id="list"></div>
+<p id="msg"></p>
+<p class="note" id="note">Item chuniye aur WhatsApp par order bhejiye</p>
+<section id="game"><p class="rule">🌶️ Jiska laal mirch aaya wo haar jayega.<br>Harne wala aaj pura bill pay karega!</p><button id="gbtn" class="gb">🎮 Intezaar mein? Game khelein</button><div id="gpanel" style="display:none"><div id="modes"><button class="chip on" data-m="0">Dukaan wale ke saath</button><button class="chip" data-m="2">Aapas mein: 2</button><button class="chip" data-m="3">3 dost</button><button class="chip" data-m="4">4 dost</button><button class="chip tb" data-m="t12">Table 1 vs 2</button><button class="chip tb" data-m="t13">Table 1 vs 3</button><button class="chip tb" data-m="t23">Table 2 vs 3</button><span id="mychips" style="display:contents"></span></div><div class="gh"><span id="gmoves"></span><button id="gnew" class="gn">Nayi game</button></div><div id="board"></div><p id="gwin"></p><p id="gfun"></p></div></section>
+</main>
+<div class="bar" id="bar"><a id="wa" class="off" href="#"><span id="info">Order WhatsApp par karein</span><span id="tot"></span></a></div>
+<div class="bar" id="ebarw" style="display:none"><div id="ebar"><button class="c" id="cancel">Raddh karein</button><button id="save">Save karein</button></div></div>
+</div>
+<script type="application/json" id="menu-data">{"shop":"Kalu Chole Bhature Wale","num":"918802785363","items":[{"n":"Chole Bhature","d":"1 plate","p":50,"a":true},{"n":"Chole Chawal","d":"1 plate","p":40,"a":true},{"n":"Raita","d":"1 katori","p":10,"a":true},{"n":"Puri Sabji","d":"1 plate","p":50,"a":true}]}</script>
+<script id="app-js">
+var $=function(i){return document.getElementById(i)};
+var D=JSON.parse($("menu-data").textContent);
+var SKEL=$("root").innerHTML;
+var CSS=document.querySelector("style").textContent;
+var JS=$("app-js").textContent;
+var q=[],E=null;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function render(){
+  $("shop").textContent=D.shop;
+  var L=$("list");L.textContent="";
+  D.items.forEach(function(it,i){
+    var row=el("div","item"),l=el("div");
+    l.appendChild(el("div","name",it.n));
+    if(it.d)l.appendChild(el("div","sub",it.d));
+    l.appendChild(el("div","price","₹"+it.p));
+    row.appendChild(l);
+    if(it.a===false){row.appendChild(el("div","out","Khatam"));row.classList.add("dim")}
+    else{
+      var qd=el("div","qty"),m=el("button","m","−"),p=el("button","","+"),s=el("span","",q[i]||0);
+      m.setAttribute("aria-label","kam karein");p.setAttribute("aria-label","badhayein");
+      m.onclick=function(){q[i]=Math.max(0,(q[i]||0)-1);s.textContent=q[i];upd()};
+      p.onclick=function(){q[i]=(q[i]||0)+1;s.textContent=q[i];upd()};
+      qd.appendChild(m);qd.appendChild(s);qd.appendChild(p);row.appendChild(qd);
+    }
+    L.appendChild(row);
+  });
+  upd();
+}
+function upd(){
+  var t=0,c=0,lines=[],a=$("wa");
+  D.items.forEach(function(it,i){var n=q[i]||0;if(n&&it.a!==false){t+=n*it.p;c+=n;lines.push(n+" x "+it.n+" = ₹"+(n*it.p))}});
+  if(!c){a.className="off";a.href="#";$("info").textContent="Order WhatsApp par karein";$("tot").textContent="";return}
+  a.className="";
+  $("info").textContent="WhatsApp par order ("+c+" item)";
+  $("tot").textContent="₹"+t;
+  a.href="https://wa.me/"+D.num+"?text="+encodeURIComponent("Namaste, mujhe order dena hai"+(T?" (Table no. "+T+")":"")+":\n"+lines.join("\n")+"\nTotal: ₹"+t);
+}
+$("wa").addEventListener("click",function(e){if(this.className==="off")e.preventDefault()});
+
+function field(par,label,val,type,cb){
+  par.appendChild(el("label","",label));
+  var i=el("input");i.type=type;i.value=val;i.oninput=function(){cb(i.value)};par.appendChild(i);
+}
+function drawEdit(){
+  var L=$("list");L.textContent="";
+  var top=el("div","item edit");
+  field(top,"Dukaan ka naam",E.shop,"text",function(v){E.shop=v});
+  field(top,"WhatsApp number (91 ke saath)",E.num,"tel",function(v){E.num=v.replace(/\D/g,"")});
+  L.appendChild(top);
+  E.items.forEach(function(it,i){
+    var c=el("div","item edit");
+    field(c,"Item ka naam",it.n,"text",function(v){it.n=v});
+    field(c,"Details (jaise 1 plate)",it.d||"","text",function(v){it.d=v});
+    field(c,"Rate (₹)",it.p,"number",function(v){it.p=Math.max(0,Number(v)||0)});
+    var r=el("div","r"),lb=el("label"),cb=el("input");
+    cb.type="checkbox";cb.checked=it.a!==false;cb.onchange=function(){it.a=cb.checked};
+    lb.appendChild(cb);lb.appendChild(document.createTextNode(" Available hai"));
+    var d=el("button","del","Hatayein");d.onclick=function(){E.items.splice(i,1);drawEdit()};
+    r.appendChild(lb);r.appendChild(d);c.appendChild(r);L.appendChild(c);
+  });
+  var ad=el("button","add","+ Naya item jodein");
+  ad.onclick=function(){E.items.push({n:"Naya item",d:"",p:0,a:true});drawEdit()};
+  L.appendChild(ad);
+}
+function mode(edit){
+  $("bar").style.display=edit?"none":"";
+  $("ebarw").style.display=edit?"block":"none";
+  $("ebar").style.display=edit?"flex":"none";
+  $("ownerbtn").style.display=edit?"none":"block";
+  $("note").style.display=edit?"none":"";
+  $("game").style.display=edit?"none":"";
+  $("tables").style.display=edit?"none":"";
+  $("msg").textContent="";
+}
+$("ownerbtn").onclick=function(){E=JSON.parse(JSON.stringify(D));mode(true);drawEdit();window.scrollTo(0,0)};
+$("cancel").onclick=function(){E=null;mode(false);render()};
+function buildDoc(d){
+  var json=JSON.stringify(d).replace(/</g,"\\u003c");
+  return '<!DOCTYPE html>\n<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>'+esc(d.shop)+' – Menu</title><style>'+CSS+'</style></head><body><div id="root">'+SKEL+'</div><script type="application/json" id="menu-data">'+json+'<\/script><script id="app-js">'+JS+'<\/script></body></html>';
+}
+$("save").onclick=async function(){
+  if(!E.num||E.num.length<10){$("msg").textContent="WhatsApp number sahi daalein";return}
+  $("msg").textContent="Save ho raha hai...";
+  try{
+    var a=await window.claude.use("artifact");
+    if(!a){$("msg").textContent="Save abhi available nahi hai";return}
+    await a.publish(buildDoc(E));
+  }catch(e){$("msg").textContent="Save nahi hua, dobara try karein"}
+};
+var G=null,PL=["Graahak","Dukaan wala"];
+var SAFE=["🍛","🫓","🥗","🍚","🥛","🧅","🍋","🥒","🫑","🍅","🥕"];
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function newGame(){
+  var b=$("board");b.textContent="";
+  var items=shuffle(SAFE.slice());items.push("🌶️");shuffle(items);
+  var names=PL;
+  G={turn:0,over:false};
+  function setTurn(){$("gmoves").textContent="Baari: "+names[G.turn]}
+  items.forEach(function(e){
+    var c=el("button","card","?");c.setAttribute("aria-label","card");
+    c.onclick=function(){
+      if(G.over||c.classList.contains("up"))return;
+      c.classList.add("up");c.textContent=e;
+      if(e==="🌶️"){G.over=true;c.classList.add("hot");var fn=names[G.turn],F=["🎉 Mubarak ho! {n} ko aaj ka Bill Bahadur ka khitaab mila hai!","💸 {n} bhai, jeb dheeli karo, chole bhature ka bill aapka intezaar kar raha hai!","😂 Laal mirch ne {n} ko pakad liya, ab wallet ko bhi pakad lo!","🔥 Chole se bhi zyada teekha tha ye jhatka, par bill ka mazaa sirf {n} ko milega!","😁 {n} ko bill dete waqt muskurana zaroori hai, warna chole naraaz ho jaate hain!","❤️ Yaad rakhna {n}: haar kar bhi jo bill chukaye, wahi asli dilwala hai!","🍛 Agli baar Kalu ke yahan aaye to {n} pehle mirch se bachna, phir bill se!"];$("gfun").textContent=F[Math.floor(Math.random()*F.length)].split("{n}").join(fn);$("gmoves").textContent="Game khatam";$("gwin").textContent="🌶️ Laal mirchi! "+names[G.turn]+" haar gaya, aaj ka bill wahi dega! 😄";return}
+      G.turn=(G.turn+1)%names.length;setTurn();
+    };
+    b.appendChild(c);
+  });
+  setTurn();$("gwin").textContent="";$("gfun").textContent="";
+}
+$("gbtn").onclick=function(){var p=$("gpanel"),s=p.style.display==="block";p.style.display=s?"none":"block";if(!s)newGame()};
+$("gnew").onclick=newGame;
+var T=0;
+function setT(n){
+  T=n;
+  Array.prototype.forEach.call($("tchips").children,function(x){x.classList.toggle("on",+x.dataset.t===T)});
+  var mc=$("mychips");mc.textContent="";
+  Array.prototype.forEach.call(document.querySelectorAll(".tb"),function(x){x.style.display=T?"none":""});
+  if(T)[1,2,3].filter(function(o){return o!==T}).forEach(function(o){var c=el("button","chip","Table "+T+" vs Table "+o);c.dataset.m="t"+T+o;mc.appendChild(c)});
+  upd();
+}
+function fromHash(){var m=/^#table([123])$/.exec(location.hash);if(m)setT(+m[1])}
+window.addEventListener("hashchange",fromHash);
+$("tchips").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var n=+b.dataset.t;setT(T===n?0:n);
+};
+$("modes").onclick=function(e){
+  var b=e.target.closest("button");if(!b)return;
+  var m=b.dataset.m;
+  if(m.charAt(0)==="t")PL=["Table "+m.charAt(1),"Table "+m.charAt(2)];
+  else if(m==="0")PL=["Graahak","Dukaan wala"];
+  else PL=Array.from({length:+m},function(_,i){return "Dost "+(i+1)});
+  Array.prototype.forEach.call(document.querySelectorAll("#modes .chip"),function(x){x.classList.toggle("on",x===b)});
+  newGame();
+};
+render();
+fromHash();
+(async function(){
+  try{
+    if(!window.claude)return;
+    var u=await window.claude.use("user");
+    if(u&&await u.canEdit())$("ownerbtn").style.display="block";
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
